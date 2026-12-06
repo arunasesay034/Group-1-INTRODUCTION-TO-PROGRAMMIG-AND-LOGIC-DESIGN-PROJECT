@@ -1,0 +1,104 @@
+Function Main
+    Declare String familyname, familyid, disabilitystatus, eligibilitystatus, prioritylevel, anotherfamily
+    Declare Integer householsize, childrenunderfive, elderlypeople, eligiblefamilies, rejectedfamilies, totalfamilies, householdsize
+    Declare Real riceallocation, supplementaryfood, totalfoodpackage, totalfooddistributed, monthlyincome
+
+    Assign eligiblefamilies = 0
+    Assign rejectedfamilies = 0
+    Assign totalfamilies = 0
+    Assign totalfooddistributed = 0
+    Assign anotherfamily = "YES"
+    While anotherfamily = "YES"
+        Output "COMMUNITY FOOD ASSISTANCE SYSTEM"
+        Output "Enter family head's name:"
+        Input familyname
+        Output "Enter family identification number:"
+        Input familyid
+        Output "Enter number of household members:"
+        Input householdsize
+        Output "Enter monthly household income:"
+        Input monthlyincome
+        Output "Enter number of children under five:"
+        Input childrenunderfive
+        Output "Enter number of elderly people:"
+        Input elderlypeople
+        Output "Does the family have a person with disability? YES/NO"
+        Input disabilitystatus
+        Assign totalfamilies = totalfamilies + 1
+        If householdsize <= 0 OR monthlyincome < 0
+            Output "Invalid family information"
+            Assign eligibilitystatus = "INVALID"
+        Else
+            If childrenunderfive < 0 OR elderlypeople < 0 OR childrenunderfive + elderlypeople > householdsize
+                Output "Invalid household information"
+                Assign eligibilitystatus = "INVALID"
+            Else
+                If monthlyincome < 1000
+                    Assign eligibilitystatus = "ELIGIBLE"
+                Else
+                    If monthlyincome <= 2000 AND householdsize >= 5
+                        Assign eligibilitystatus = "ELIGIBLE"
+                    Else
+                        If monthlyincome > 2000 AND disabilitystatus = "YES" AND householdsize >= 5
+                            Assign eligibilitystatus = "ELIGIBLE"
+                        Else
+                            Assign eligibilitystatus = "NOT ELIGIBILE"
+                        End
+                    End
+                End
+            End
+        End
+        If eligibilitystatus = "ELIGIBLE"
+            Assign eligiblefamilies = eligiblefamilies + 1
+            If householdsize >= 8
+                Assign prioritylevel = "HIGH PRIORITY"
+            Else
+                If householdsize >= 5
+                    Assign prioritylevel = "MEDIUM PRIORITY"
+                Else
+                    Assign prioritylevel = "LOW PRIORITY"
+                End
+            End
+            If householdsize <= 2
+                Assign riceallocation = 10
+            Else
+                If householdsize <= 4
+                    Assign riceallocation = 20
+                Else
+                    If householdsize <= 7
+                        Assign riceallocation = 30
+                    Else
+                        Assign riceallocation = 50
+                    End
+                End
+            End
+            Assign supplementaryfood = (childrenunderfive * 2) + (elderlypeople * 1)
+            Assign totalfoodpackage = riceallocation + supplementaryfood
+            Assign totalfooddistributed = totalfooddistributed + totalfoodpackage
+            Output "FAMILY ASSISTANCE REPORT"
+            Output "Family Name:" & familyname
+            Output "Family ID:" & familyid
+            Output "Eligibility:" & eligibilitystatus
+            Output "Priority Level:" & prioritylevel
+            Output "Rice Allocation:" & riceallocation & "KG"
+            Output "Supplementary Food:" & supplementaryfood & "KG"
+            Output "Total Food Package:" & totalfoodpackage & "KG"
+        Else
+            If eligibilitystatus = "NOT ELIGIBLE"
+                Assign rejectedfamilies = rejectedfamilies + 1
+                Output "Family Name:" & familyname
+                Output "Eligibility Status: NOT ELIGIBLE"
+            End
+        End
+        Output "Do you want to register another family? YES/NO"
+        Input anotherfamily
+        While Anotherfamily = "YES"
+        End
+        Output "FINAL DISTRIBUTION SUMMARY"
+        Output "Eligible Families:" & eligiblefamilies
+        Output "Rejected Families:" & rejectedfamilies
+        Output "Total Families Registered:" & totalfamilies
+        Output "Total Food Distributed:" & totalfooddistributed & "KG"
+        Output "Thank you for using the Community Food Assistance System"
+    End
+End
